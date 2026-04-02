@@ -68,8 +68,47 @@ body { font-family: 'DM Sans', sans-serif; background: #FAF7FF; color: #3A2D4A; 
 .section-pelvico { background: linear-gradient(90deg, #E8F5F0, #F0F8F4); color: #2D4A3A; border-left: 4px solid #B8D4C8; }
 
 /* ── TABLES ── */
-.tabla-wrap { overflow-x: auto; margin-bottom: 24px; }
-table { border-collapse: collapse; width: 100%; min-width: 700px; }
+.tabla-wrap {
+  overflow-x: auto;
+  margin-bottom: 8px;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 10px;
+  border: 1px solid #DDD5EE;
+  box-shadow: inset -8px 0 16px -8px rgba(155,138,170,0.15);
+}
+.tabla-wrap::-webkit-scrollbar { height: 5px; }
+.tabla-wrap::-webkit-scrollbar-track { background: #F5F0FF; border-radius: 10px; }
+.tabla-wrap::-webkit-scrollbar-thumb { background: #C9B8D4; border-radius: 10px; }
+
+.scroll-hint {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #9B8AAA;
+  margin-bottom: 8px;
+  padding: 5px 12px;
+  background: #F5F0FF;
+  border-radius: 20px;
+  width: fit-content;
+}
+
+@media (max-width: 768px) {
+  .scroll-hint { display: flex; }
+  .page { padding: 12px 8px 80px; box-shadow: none; }
+  .header { flex-direction: column; gap: 12px; padding: 14px; border-radius: 10px; }
+  .header-right { flex-wrap: wrap; gap: 8px; width: 100%; }
+  .meta-field { width: calc(50% - 4px); }
+  .meta-input { width: 100%; font-size: 12px; }
+  .brand-name { font-size: 19px; }
+  .brand-sub { font-size: 9px; }
+  .section-title { font-size: 14px; padding: 8px 12px; }
+  .toolbar { bottom: 12px; right: 10px; gap: 8px; }
+  .btn-tool { padding: 10px 14px; font-size: 12px; }
+  .obs-box { padding: 10px 12px; }
+}
+
+table { border-collapse: collapse; width: 100%; min-width: 780px; }
 
 th, td { border: 1px solid #DDD5EE; text-align: center; vertical-align: middle; padding: 0; }
 
@@ -251,6 +290,10 @@ th, td { border: 1px solid #DDD5EE; text-align: center; vertical-align: middle; 
     <div class="leyenda-item"><div class="dot" style="background:#F5F0FF"></div> Campo único</div>
   </div>
 
+  <div class="scroll-hint no-print">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9B8AAA" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    Desliza para ver todos los días
+  </div>
   <div class="tabla-wrap">
   <table id="tabla-fuerza">
     <colgroup>
@@ -294,6 +337,10 @@ th, td { border: 1px solid #DDD5EE; text-align: center; vertical-align: middle; 
     🌸 &nbsp;Entrenamiento de Suelo Pélvico — Kegel
   </div>
 
+  <div class="scroll-hint no-print">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9B8AAA" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    Desliza para ver todos los días
+  </div>
   <div class="tabla-wrap">
   <table id="tabla-pelvico">
     <colgroup>
